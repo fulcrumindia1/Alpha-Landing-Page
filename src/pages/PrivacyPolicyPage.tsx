@@ -2,38 +2,76 @@
  * PrivacyPolicyPage.tsx — Fulcrum OS Privacy Policy
  * Matches existing design system exactly
  */
+import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { usePageMeta } from "@/hooks/usePageMeta";
-import { ArrowLeft, Lock, Eye, Database, Trash2, Download, Shield } from "lucide-react";
+import { useTheme } from "@/context/ThemeContext";
+import { APP_URL } from "@/content/productFacts";
+import { ArrowLeft, ArrowRight, Lock, Eye, Database, Trash2, Download, Shield, Sun, Moon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 
 export default function PrivacyPolicyPage() {
+  const { theme, toggleTheme } = useTheme();
   usePageMeta({ title: "Privacy Policy", description: "Learn how Fulcrum-India collects, uses, and protects your personal data.", path: "/privacy" });
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   return (
     <div className="min-h-screen bg-background">
-      <div className="border-b border-border bg-card/80 backdrop-blur-xl sticky top-0 z-50">
-        <div className="max-w-4xl mx-auto px-6 h-16 flex items-center gap-4">
-          <Link href="/"><Button variant="ghost" size="icon"><ArrowLeft className="w-4 h-4" /></Button></Link>
-          <div className="flex items-center gap-2"><Lock className="w-5 h-5 text-primary" /><span className="font-bold">Privacy Policy</span></div>
+      <div className="border-b border-border bg-card/85 backdrop-blur-xl sticky top-0 z-50">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5 sm:gap-3">
+            <Link href="/">
+              <Button variant="ghost" size="icon" className="h-9 w-9" aria-label="Back to home">
+                <ArrowLeft className="w-4 h-4" />
+              </Button>
+            </Link>
+            <Link href="/" className="flex items-center gap-2 font-black text-base sm:text-lg">
+              <img src="/brand-symbol.svg" alt="Fulcrum-India Logo" className="w-6 h-6 rounded-md shadow-xs" width="24" height="24" />
+              <span>Fulcrum<span className="text-primary">-India</span></span>
+            </Link>
+            <span className="text-border hidden sm:inline">/</span>
+            <div className="hidden sm:flex items-center gap-1.5 text-sm text-muted-foreground font-semibold">
+              <Lock className="w-4 h-4 text-primary" />
+              <span>Privacy Policy</span>
+            </div>
+          </div>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={toggleTheme}
+              className="w-9 h-9 flex items-center justify-center rounded-lg border border-border bg-card hover:bg-primary/10 hover:border-primary/40 transition-colors text-muted-foreground hover:text-primary focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+              aria-label="Toggle light/dark theme"
+            >
+              {theme === "dark" ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            </button>
+            <a href={APP_URL} target="_blank" rel="noopener noreferrer">
+              <Button size="sm" className="font-bold bg-primary hover:bg-primary/90 text-white text-xs h-9 px-3 sm:px-4">
+                Get Started
+                <ArrowRight className="w-3.5 h-3.5 ml-1" />
+              </Button>
+            </a>
+          </div>
         </div>
       </div>
 
-      <div className="max-w-4xl mx-auto px-6 py-12">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-          <h1 className="text-3xl font-black mb-2">Privacy Policy</h1>
-          <p className="text-muted-foreground text-sm mb-8">Last updated: June 2026 · Fulcrum-India</p>
+          <h1 className="text-2xl sm:text-3xl font-black mb-1.5">Privacy Policy</h1>
+          <p className="text-muted-foreground text-xs sm:text-sm mb-6">Last updated: June 2026 · Fulcrum-India</p>
 
-          <div className="bg-success/5 border border-success/20 rounded-2xl p-6 mb-8">
-            <div className="flex items-center gap-2 mb-3"><Shield className="w-5 h-5 text-success" /><span className="font-bold text-success">Our Commitment</span></div>
+          <div className="bg-success/5 border border-success/20 rounded-2xl p-5 sm:p-6 mb-6">
+            <div className="flex items-center gap-2 mb-2"><Shield className="w-5 h-5 text-success" /><span className="font-bold text-success">Our Commitment</span></div>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              Fulcrum-India is committed to <strong className="text-foreground">data minimization and transparency</strong>. 
-              We collect only what's necessary, store it securely in India, and never sell your data. 
+              Fulcrum-India is committed to <strong className="text-foreground">data minimization and transparency</strong>.
+              We collect only what's necessary, store it securely in India, and never sell your data.
               Your documents are never stored on our platform — only their completion status is tracked.
             </p>
           </div>
 
-          <div className="space-y-8">
+          <div className="space-y-6">
             <Section icon={Database} title="1. What We Collect">
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">

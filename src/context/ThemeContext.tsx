@@ -18,6 +18,10 @@ function applyTheme(theme: Theme) {
     root.classList.remove("dark");
     root.classList.add("light");
   }
+  const metaThemeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  if (metaThemeColor) {
+    metaThemeColor.content = theme === "dark" ? "#0B0F19" : "#6366F1";
+  }
 }
 
 function getInitialTheme(): Theme {
