@@ -9,7 +9,11 @@
   "background_color": "#0B0F19",
   "theme_color": "#6366F1",
   "orientation": "portrait-primary",
-  "categories": ["business", "finance", "productivity"],
+  "categories": [
+    "business",
+    "finance",
+    "productivity"
+  ],
   "lang": "en-IN",
   "icons": [
     {
@@ -25,7 +29,7 @@
       "purpose": "any"
     },
     {
-      "src": "/icon-512x512.png",
+      "src": "/maskable-icon-512x512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

@@ -1,6 +1,4 @@
 import { Switch, Route, Router as WouterRouter } from "wouter";
-import { Toaster } from "@/components/ui/toaster";
-import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/context/ThemeContext";
 
 import LandingPage from "@/pages/LandingPage";
@@ -22,12 +20,9 @@ function Router() {
 function App() {
   return (
     <ThemeProvider>
-      <TooltipProvider>
-        <WouterRouter>
-          <Router />
-        </WouterRouter>
-        <Toaster />
-      </TooltipProvider>
+      <WouterRouter>
+        <Router />
+      </WouterRouter>
     </ThemeProvider>
   );
 }

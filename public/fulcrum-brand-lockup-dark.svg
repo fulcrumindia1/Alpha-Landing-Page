@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="270" viewBox="0 0 1080 270"><defs>
+  <linearGradient id="topline" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#6366F1"/><stop offset=".58" stop-color="#8B5CF6"/><stop offset="1" stop-color="#F59E0B"/></linearGradient>
+  <linearGradient id="prismA" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#A5B4FC"/><stop offset="1" stop-color="#6366F1"/></linearGradient>
+  <linearGradient id="prismB" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6366F1"/><stop offset="1" stop-color="#4338CA"/></linearGradient>
+  <linearGradient id="prismC" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#A78BFA"/><stop offset="1" stop-color="#6D28D9"/></linearGradient>
+  <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFFFFF"/><stop offset=".56" stop-color="#F8FAFC"/><stop offset="1" stop-color="#C7D2FE"/></linearGradient>
+  <linearGradient id="plaque" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4338CA"/><stop offset="1" stop-color="#6366F1"/></linearGradient>
+  <linearGradient id="mood" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F7F8FF"/><stop offset=".6" stop-color="#F4F6F9"/><stop offset="1" stop-color="#F8F5FF"/></linearGradient>
+  <linearGradient id="softglow" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#818CF8" stop-opacity=".13"/><stop offset="1" stop-color="#C4B5FD" stop-opacity=".01"/></linearGradient>
+  <pattern id="subgrid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#6366F1" stroke-width="1" opacity=".085"/></pattern>
+  <filter id="shadow" x="-30%" y="-40%" width="160%" height="190%"><feGaussianBlur in="SourceAlpha" stdDeviation="15" result="blur"/><feOffset dy="10" result="off"/><feComponentTransfer><feFuncA type="linear" slope=".13"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <clipPath id="panelclip"><rect x="40" y="40" width="1120" height="550" rx="26"/></clipPath>
+</defs><g transform="translate(70 108) scale(0.40609375)">
+ <path d="M128 13 L235 74 L235 183 L128 244 L21 183 L21 74 Z" fill="#3730A3"/>
+ <path d="M128 13 L21 74 L68 99 L128 65 Z" fill="url(#prismA)"/>
+ <path d="M128 13 L235 74 L190 100 L128 65 Z" fill="url(#prismC)"/>
+ <path d="M21 74 L68 99 L68 209 L21 183 Z" fill="url(#prismB)"/>
+ <path d="M68 99 L128 65 L128 127 L68 160 Z" fill="#312E81"/>
+ <path d="M128 65 L190 100 L190 158 L128 127 Z" fill="#3730A3"/>
+ <path d="M190 100 L235 74 L235 183 L190 210 Z" fill="url(#prismC)"/>
+ <path d="M21 183 L68 160 L128 194 L190 158 L235 183 L128 244 Z" fill="#4338CA"/>
+ <path d="M21 183 L68 209 L128 244 L128 194 L68 160 Z" fill="#312E81" opacity=".72"/>
+ <path d="M110 119 L224 65 L237 75 L237 105 L223 97 L151 132 L151 161 L195 140 L195 173 L151 194 L151 233 L110 233 Z" fill="url(#silver)" stroke="#C7D2FE" stroke-width="1.9" stroke-linejoin="round"/>
+ <path d="M110 119 L151 132 L151 233 L110 233 Z" fill="#EDE9FE" opacity=".4"/>
+ </g><text x="189.60000000000002" y="195" fill="#F8FAFC" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="92" text-anchor="start" letter-spacing="-1.8" >Fulcrum</text><text x="554.2" y="195" fill="#A5B4FC" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="92" text-anchor="start" letter-spacing="-1.8" >-India</text><text x="189.60000000000002" y="259.4" fill="#CBD5E1" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="26.68" text-anchor="start" letter-spacing="1.0" >EVERY ENTREPRENEUR DESERVES GUIDANCE</text></svg>

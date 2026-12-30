@@ -2,52 +2,85 @@
  * TermsOfServicePage.tsx — Fulcrum OS Terms of Service
  * Matches existing design system: dark/light theme, Inter font, shadcn/ui components
  */
+import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { usePageMeta } from "@/hooks/usePageMeta";
-import { ArrowLeft, Scale, Shield, Users, FileText, AlertTriangle } from "lucide-react";
+import { useTheme } from "@/context/ThemeContext";
+import { APP_URL } from "@/content/productFacts";
+import { ArrowLeft, ArrowRight, Scale, Shield, Users, FileText, AlertTriangle, Sun, Moon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 
 export default function TermsOfServicePage() {
+  const { theme, toggleTheme } = useTheme();
   usePageMeta({ title: "Terms of Service", description: "Read the Fulcrum-India Terms of Service governing use of the platform.", path: "/terms" });
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
-      <div className="border-b border-border bg-card/80 backdrop-blur-xl sticky top-0 z-50">
-        <div className="max-w-4xl mx-auto px-6 h-16 flex items-center gap-4">
-          <Link href="/">
-            <Button variant="ghost" size="icon"><ArrowLeft className="w-4 h-4" /></Button>
-          </Link>
+      <div className="border-b border-border bg-card/85 backdrop-blur-xl sticky top-0 z-50">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5 sm:gap-3">
+            <Link href="/">
+              <Button variant="ghost" size="icon" className="h-9 w-9" aria-label="Back to home">
+                <ArrowLeft className="w-4 h-4" />
+              </Button>
+            </Link>
+            <Link href="/" className="flex items-center gap-2 font-black text-base sm:text-lg">
+              <img src="/brand-symbol.svg" alt="Fulcrum-India Logo" className="w-6 h-6 rounded-md shadow-xs" width="24" height="24" />
+              <span>Fulcrum<span className="text-primary">-India</span></span>
+            </Link>
+            <span className="text-border hidden sm:inline">/</span>
+            <div className="hidden sm:flex items-center gap-1.5 text-sm text-muted-foreground font-semibold">
+              <Scale className="w-4 h-4 text-primary" />
+              <span>Terms of Service</span>
+            </div>
+          </div>
           <div className="flex items-center gap-2">
-            <Scale className="w-5 h-5 text-primary" />
-            <span className="font-bold">Terms of Service</span>
+            <button
+              onClick={toggleTheme}
+              className="w-9 h-9 flex items-center justify-center rounded-lg border border-border bg-card hover:bg-primary/10 hover:border-primary/40 transition-colors text-muted-foreground hover:text-primary focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+              aria-label="Toggle light/dark theme"
+            >
+              {theme === "dark" ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            </button>
+            <a href={APP_URL} target="_blank" rel="noopener noreferrer">
+              <Button size="sm" className="font-bold bg-primary hover:bg-primary/90 text-white text-xs h-9 px-3 sm:px-4">
+                Get Started
+                <ArrowRight className="w-3.5 h-3.5 ml-1" />
+              </Button>
+            </a>
           </div>
         </div>
       </div>
 
-      <div className="max-w-4xl mx-auto px-6 py-12">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-          <h1 className="text-3xl font-black mb-2">Terms of Service</h1>
-          <p className="text-muted-foreground text-sm mb-8">Last updated: June 2026 · Fulcrum-India</p>
+          <h1 className="text-2xl sm:text-3xl font-black mb-1.5">Terms of Service</h1>
+          <p className="text-muted-foreground text-xs sm:text-sm mb-6">Last updated: June 2026 · Fulcrum-India</p>
 
-          <div className="bg-primary/5 border border-primary/20 rounded-2xl p-6 mb-8">
-            <div className="flex items-center gap-2 mb-3">
+          <div className="bg-primary/5 border border-primary/20 rounded-2xl p-5 sm:p-6 mb-6">
+            <div className="flex items-center gap-2 mb-2">
               <Shield className="w-5 h-5 text-primary" />
               <span className="font-bold text-primary">Institutional Memory Commitment</span>
             </div>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              Fulcrum-India is built on the principle of <strong className="text-foreground">institutional memory</strong>. 
-              Every entrepreneur's journey — successes, rejections, document issues, bank interactions — becomes 
-              knowledge that helps the next entrepreneur. By using this platform, you contribute to this collective 
+              Fulcrum-India is built on the principle of <strong className="text-foreground">institutional memory</strong>.
+              Every entrepreneur's journey — successes, rejections, document issues, bank interactions — becomes
+              knowledge that helps the next entrepreneur. By using this platform, you contribute to this collective
               knowledge base while maintaining full control over your personal data.
             </p>
           </div>
 
-          <div className="space-y-8">
+          <div className="space-y-6">
             <Section icon={Users} title="1. Who We Serve">
               <p className="text-sm text-muted-foreground leading-relaxed">
-                Fulcrum-India serves <strong className="text-foreground">first-generation entrepreneurs</strong> from 
-                SC/ST/OBC and other underrepresented communities in India. Our platform connects you with 
+                Fulcrum-India serves <strong className="text-foreground">first-generation entrepreneurs</strong> from
+                SC/ST/OBC and other underrepresented communities in India. Our platform connects you with
                 Guides, government schemes, and funding opportunities.
               </p>
               <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
@@ -68,7 +101,7 @@ export default function TermsOfServicePage() {
                 <li className="flex items-start gap-2"><span className="text-primary">•</span> <strong className="text-foreground">Community:</strong> SC/ST/OBC/General (for SCSP/TSP fund tracking)</li>
               </ul>
               <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
-                <strong className="text-foreground">Documents are NOT stored on our platform.</strong> They are shared 
+                <strong className="text-foreground">Documents are NOT stored on our platform.</strong> They are shared
                 directly between you and your guide via phone/WhatsApp. We only track document completion status.
               </p>
             </Section>
@@ -85,14 +118,14 @@ export default function TermsOfServicePage() {
 
             <Section icon={AlertTriangle} title="4. Government Scheme Disclaimer">
               <p className="text-sm text-muted-foreground leading-relaxed">
-                Fulcrum-India is a <strong className="text-foreground">facilitation platform</strong>, not a government entity. 
-                While we provide information about government schemes, the final approval rests with the respective 
+                Fulcrum-India is a <strong className="text-foreground">facilitation platform</strong>, not a government entity.
+                While we provide information about government schemes, the final approval rests with the respective
                 banks and government departments. We do not guarantee funding approval.
               </p>
               <div className="mt-3 bg-warning/10 border border-warning/20 rounded-xl p-4">
                 <p className="text-xs text-warning font-bold mb-1">⚠️ Important</p>
                 <p className="text-xs text-muted-foreground">
-                  Always verify scheme details from official government sources. Fulcrum-India provides guidance 
+                  Always verify scheme details from official government sources. Fulcrum-India provides guidance
                   based on community knowledge and historical data, but scheme terms may change.
                 </p>
               </div>
@@ -129,7 +162,7 @@ export default function TermsOfServicePage() {
                 <li className="flex items-start gap-2"><span className="text-primary">•</span> <strong className="text-foreground">FUL-X-XXXXXX</strong> — Administrator</li>
               </ul>
               <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
-                This number is your permanent identity on the platform. It cannot be changed and is linked to 
+                This number is your permanent identity on the platform. It cannot be changed and is linked to
                 all your journeys and contributions to institutional memory.
               </p>
             </Section>

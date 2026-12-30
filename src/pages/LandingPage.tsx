@@ -10,20 +10,19 @@ import {
   GraduationCap, UserCheck, ClipboardList, Sparkles,
   MapPin, Factory, Sprout, IndianRupee, Layers, Lightbulb,
   Target, Workflow, Award, Shield, Check, ChevronDown,
-  Info, ExternalLink,
+  Menu, X,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "@/context/ThemeContext";
 import { useRef, useEffect, useState, useCallback } from "react";
+import { Link } from "wouter";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import {
   PRODUCT_NAME,
   APP_URL,
   CONTACT_EMAIL,
-  TAGLINE,
   SUPPORTING_MESSAGE,
   PHILOSOPHY_NOTE,
-  CORE_DESCRIPTION,
   SCHEME_MATCHING_DESCRIPTION,
   SCHEME_DISCLAIMER,
   JOURNEY_DESCRIPTION,
@@ -78,12 +77,12 @@ function FulcrumOrientationSection() {
   const activeOption = ORIENTATION_OPTIONS.find(o => o.id === selectedId) || ORIENTATION_OPTIONS[0];
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-5">
       <div className="text-center max-w-2xl mx-auto">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold uppercase tracking-wider mb-2">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold uppercase tracking-wider mb-1.5">
           30-Second Orientation
         </div>
-        <h3 className="text-3xl lg:text-4xl font-black tracking-tight mb-3">
+        <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight mb-2">
           Find your starting point
         </h3>
         <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
@@ -99,15 +98,21 @@ function FulcrumOrientationSection() {
             <button
               key={opt.id}
               onClick={() => setSelectedId(opt.id)}
+<<<<<<< HEAD
               className={`p-3 sm:p-4 rounded-xl border text-left transition-all duration-200 cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${isSelected
                   ? "bg-primary/10 border-primary text-foreground shadow-sm shadow-primary/10"
                   : "bg-card border-border/70 text-muted-foreground hover:border-primary/40 hover:text-foreground"
+=======
+              className={`min-h-[3.25rem] flex items-center p-3 sm:px-4 sm:py-3 rounded-xl border text-left transition-all duration-200 cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${isSelected
+                ? "bg-primary/10 border-primary text-foreground shadow-sm shadow-primary/10"
+                : "bg-card border-border/70 text-muted-foreground hover:border-primary/40 hover:text-foreground"
+>>>>>>> 5bf75f2cfe1bc7695a4830090cdae9a17e32d5ef
                 }`}
               aria-pressed={isSelected}
             >
-              <div className="font-bold text-xs sm:text-sm flex items-center justify-between">
+              <div className="w-full font-bold text-xs sm:text-sm flex items-center justify-between gap-2">
                 <span>{opt.label}</span>
-                {isSelected && <span className="w-1.5 h-1.5 rounded-full bg-primary" />}
+                {isSelected && <span className="w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0" />}
               </div>
             </button>
           );
@@ -122,30 +127,30 @@ function FulcrumOrientationSection() {
           animate={{ opacity: 1, y: 0 }}
           exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -12 }}
           transition={{ duration: 0.3 }}
-          className="max-w-4xl mx-auto p-6 sm:p-8 rounded-2xl bg-card border border-border shadow-sm"
+          className="max-w-4xl mx-auto p-5 sm:p-6 rounded-2xl bg-card border border-border shadow-sm"
         >
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5 pb-5 border-b border-border/70">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-4 border-b border-border/70">
             <div>
               <span className="text-xs font-bold uppercase tracking-wider text-primary">
                 {activeOption.highlight}
               </span>
-              <h4 className="text-xl sm:text-2xl font-black mt-1">
+              <h4 className="text-lg sm:text-2xl font-black mt-0.5">
                 {activeOption.headline}
               </h4>
             </div>
-            <a href={APP_URL} target="_blank" rel="noopener noreferrer" className="flex-shrink-0">
-              <Button size="sm" className="font-bold bg-primary hover:bg-primary/90 text-white text-xs h-9 px-4">
+            <a href={APP_URL} target="_blank" rel="noopener noreferrer" className="flex-shrink-0 w-full sm:w-auto">
+              <Button size="sm" className="w-full sm:w-auto font-bold bg-primary hover:bg-primary/90 text-white text-xs h-9 px-4">
                 Launch in App
                 <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
               </Button>
             </a>
           </div>
 
-          <p className="text-sm sm:text-base text-muted-foreground leading-relaxed mb-6">
+          <p className="text-sm sm:text-base text-muted-foreground leading-relaxed mb-4">
             {activeOption.detail}
           </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
             {activeOption.steps.map((step, idx) => (
               <div key={idx} className="flex items-start gap-2.5 p-3 rounded-xl bg-background/60 border border-border/60">
                 <span className="w-5 h-5 rounded-full bg-primary/10 text-primary text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5">
@@ -193,7 +198,7 @@ function HowItWorksSection() {
   const prefersReduced = useReducedMotion();
 
   return (
-    <div ref={ref} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div ref={ref} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
       {HOW_STEPS.map((step, i) => (
         <motion.div
           key={step.title}
@@ -201,15 +206,15 @@ function HowItWorksSection() {
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ delay: prefersReduced ? 0 : i * 0.14, duration: 0.5, ease: "easeOut" }}
         >
-          <TiltCard className="relative bg-card border border-border rounded-2xl p-6 h-full hover:border-primary/40 hover:shadow-xl hover:shadow-primary/5 transition-all group cursor-default">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                <span className="text-primary font-black text-lg">{i + 1}</span>
+          <TiltCard className="relative bg-card border border-border rounded-2xl p-5 h-full hover:border-primary/40 hover:shadow-xl hover:shadow-primary/5 transition-all group cursor-default">
+            <div className="flex items-center gap-3 mb-3">
+              <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                <span className="text-primary font-black text-base">{i + 1}</span>
               </div>
               <step.icon className="w-5 h-5 text-primary" />
             </div>
-            <h4 className="font-black text-lg mb-2">{step.title}</h4>
-            <p className="text-sm text-muted-foreground leading-relaxed">{step.desc}</p>
+            <h4 className="font-black text-base sm:text-lg mb-1.5">{step.title}</h4>
+            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">{step.desc}</p>
           </TiltCard>
         </motion.div>
       ))}
@@ -269,13 +274,14 @@ function WhatBringsTogetherSection() {
       setActiveItem(prev => (prev + 1) % ARCH_ITEMS.length);
     }, 2800);
     return () => clearInterval(t);
-  }, []);
+  }, [activeItem]);
 
   return (
-    <div ref={ref} className="space-y-10">
-      <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4">
+    <div ref={ref} className="space-y-5">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
         {ARCH_ITEMS.map((item, i) => {
           const isActive = activeItem === i;
+          const isLastOdd = i === ARCH_ITEMS.length - 1;
           return (
             <motion.div
               key={item.title}
@@ -283,15 +289,22 @@ function WhatBringsTogetherSection() {
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: prefersReduced ? 0 : i * 0.1, duration: 0.4 }}
               onMouseEnter={() => setActiveItem(i)}
+<<<<<<< HEAD
               className={`relative bg-card border rounded-2xl p-5 cursor-pointer transition-all duration-300 ${isActive
                   ? "border-primary shadow-lg shadow-primary/10 -translate-y-1"
+=======
+              onClick={() => setActiveItem(i)}
+              className={`relative bg-card border rounded-2xl p-4 sm:p-5 cursor-pointer transition-all duration-300 ${isLastOdd ? "col-span-2 md:col-span-1" : ""
+                } ${isActive
+                  ? "border-primary shadow-lg shadow-primary/10 -translate-y-0.5"
+>>>>>>> 5bf75f2cfe1bc7695a4830090cdae9a17e32d5ef
                   : "border-border hover:border-border/80"
                 }`}
             >
-              <div className={`w-11 h-11 rounded-xl bg-gradient-to-br ${item.accent} flex items-center justify-center mb-4 transition-transform duration-300 ${isActive ? "scale-110" : ""}`}>
+              <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${item.accent} flex items-center justify-center mb-3 transition-transform duration-300 ${isActive ? "scale-105" : ""}`}>
                 <item.icon className={`w-5 h-5 ${item.iconColor}`} />
               </div>
-              <h4 className="font-bold text-base mb-1.5 flex items-center gap-2">
+              <h4 className="font-bold text-sm sm:text-base mb-1 flex items-center gap-2">
                 {item.title}
                 {isActive && (
                   <motion.span
@@ -308,13 +321,14 @@ function WhatBringsTogetherSection() {
         })}
       </div>
 
-      <div className="relative p-6 sm:p-8 rounded-2xl bg-card border border-border/70 overflow-hidden">
-        <div className="text-xs font-bold uppercase tracking-widest text-primary mb-3 flex items-center gap-2">
+      <div className="relative p-4 sm:p-5 rounded-2xl bg-card border border-border/70 overflow-hidden">
+        <div className="text-xs font-bold uppercase tracking-widest text-primary mb-1.5 flex items-center gap-2">
           <Workflow className="w-4 h-4" /> Integrated Lifecycle
         </div>
-        <p className="text-sm text-muted-foreground max-w-3xl leading-relaxed mb-6">
+        <p className="text-xs sm:text-sm text-muted-foreground max-w-3xl leading-relaxed">
           Instead of keeping notes in separate files, schemes in bookmarks, and mentorship conversations across scattered chats, Fulcrum weaves your <strong className="text-foreground">Profile</strong>, <strong className="text-foreground">Guide</strong>, <strong className="text-foreground">SME</strong>, <strong className="text-foreground">Schemes</strong>, and <strong className="text-foreground">Journey</strong> into a single workspace.
         </p>
+<<<<<<< HEAD
 
         <div className="hidden md:flex items-center justify-between relative pt-2">
           <div className="absolute top-1/2 left-6 right-6 h-0.5 bg-border -translate-y-1/2 z-0" />
@@ -329,6 +343,8 @@ function WhatBringsTogetherSection() {
             </div>
           ))}
         </div>
+=======
+>>>>>>> 5bf75f2cfe1bc7695a4830090cdae9a17e32d5ef
       </div>
     </div>
   );
@@ -351,27 +367,28 @@ function BuiltAroundEntrepreneurSection() {
   const prefersReduced = useReducedMotion();
 
   return (
-    <div ref={ref} className="space-y-8">
+    <div ref={ref} className="space-y-5">
       <div className="text-center max-w-2xl mx-auto">
-        <h2 className="text-xs font-bold text-primary uppercase tracking-widest mb-2">Entrepreneur-Centric</h2>
-        <h3 className="text-3xl lg:text-4xl font-black tracking-tight mb-4">Built around the entrepreneur.</h3>
+        <h2 className="text-xs font-bold text-primary uppercase tracking-widest mb-1.5">Entrepreneur-Centric</h2>
+        <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight mb-2.5">Built around the entrepreneur.</h3>
         <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
           Whether you're shaping an idea, building a business, or working through the next challenge, Fulcrum brings guidance and relevant information into one journey.
         </p>
       </div>
 
-      <div className="relative max-w-4xl mx-auto p-4 sm:p-8 bg-card border border-border rounded-2xl">
-        <div className="grid grid-cols-1 sm:grid-cols-5 gap-3 relative">
+      <div className="relative max-w-4xl mx-auto p-4 sm:p-6 bg-card border border-border rounded-2xl">
+        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 sm:gap-3 relative">
           {ENTREPRENEUR_STEPS.map((step, i) => (
             <motion.div
               key={step.label}
               initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.95 }}
               animate={inView ? { opacity: 1, scale: 1 } : {}}
               transition={{ delay: prefersReduced ? 0 : i * 0.12, duration: 0.4 }}
-              className="relative flex flex-col items-center text-center p-3 sm:p-4 rounded-xl bg-background/50 border border-border/60 hover:border-primary/40 transition-colors"
+              className={`relative flex flex-col items-center text-center p-3 sm:p-3.5 rounded-xl bg-background/50 border border-border/60 hover:border-primary/40 transition-colors ${i === ENTREPRENEUR_STEPS.length - 1 ? "col-span-2 sm:col-span-1" : ""
+                }`}
             >
-              <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-2.5">
-                <step.icon className="w-5 h-5" />
+              <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-2">
+                <step.icon className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
               <div className="font-black text-xs sm:text-sm tracking-wider">{step.label}</div>
               <div className="text-[11px] text-muted-foreground mt-0.5">{step.sub}</div>
@@ -405,35 +422,53 @@ function JourneyTimeline() {
   const [active, setActive] = useState(0);
 
   useEffect(() => {
-    const id = setInterval(() => setActive(a => (a + 1) % JOURNEY_STEPS.length), 2200);
+    const id = setInterval(() => setActive(a => (a + 1) % JOURNEY_STEPS.length), 2400);
     return () => clearInterval(id);
-  }, []);
+  }, [active]);
 
   return (
-    <div className="flex flex-col gap-1">
+    <div className="flex flex-col gap-0.5">
       {JOURNEY_STEPS.map((step, i) => {
         const done = i < active;
         const current = i === active;
         const Icon = step.icon;
 
         return (
-          <div key={step.label} className="flex items-start gap-4">
+          <div
+            key={step.label}
+            onClick={() => setActive(i)}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                setActive(i);
+              }
+            }}
+            className="flex items-start gap-3.5 cursor-pointer group rounded-xl px-2 py-1 -mx-2 hover:bg-primary/[0.03] transition-colors focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+          >
             <div className="flex flex-col items-center">
               <motion.div
                 animate={{
-                  scale: current ? [1, 1.1, 1] : 1,
-                  boxShadow: current ? "0 0 0 6px rgba(99,102,241,0.18)" : "none",
+                  scale: current ? [1, 1.08, 1] : 1,
+                  boxShadow: current ? "0 0 0 5px rgba(99,102,241,0.18)" : "none",
                 }}
                 transition={{ duration: 0.6, repeat: current ? Infinity : 0 }}
+<<<<<<< HEAD
                 className={`w-10 h-10 rounded-full flex items-center justify-center text-sm border-2 transition-all duration-300 ${done ? "bg-primary border-primary text-white" :
                     current ? "bg-primary/10 border-primary text-primary" :
                       "bg-muted/30 border-border text-muted-foreground"
+=======
+                className={`w-9 h-9 rounded-full flex items-center justify-center text-sm border-2 transition-all duration-300 ${done ? "bg-primary border-primary text-white" :
+                  current ? "bg-primary/10 border-primary text-primary" :
+                    "bg-muted/30 border-border text-muted-foreground group-hover:border-primary/40"
+>>>>>>> 5bf75f2cfe1bc7695a4830090cdae9a17e32d5ef
                   }`}
               >
-                {done ? <CheckCircle2 className="w-5 h-5 text-white" /> : <Icon className="w-4 h-4" />}
+                {done ? <CheckCircle2 className="w-4 h-4 text-white" /> : <Icon className="w-4 h-4" />}
               </motion.div>
               {i < JOURNEY_STEPS.length - 1 && (
-                <div className="w-0.5 h-7 my-1 bg-border overflow-hidden relative">
+                <div className="w-0.5 h-4 my-0.5 bg-border overflow-hidden relative">
                   <motion.div
                     className="absolute top-0 left-0 w-full bg-primary"
                     animate={{ height: done ? "100%" : "0%" }}
@@ -442,6 +477,7 @@ function JourneyTimeline() {
                 </div>
               )}
             </div>
+<<<<<<< HEAD
             <div className="pb-3 flex-1">
               <div className={`font-bold text-sm transition-colors duration-300 ${current ? "text-primary font-black" : done ? "text-foreground" : "text-muted-foreground"
                 }`}>{step.label}</div>
@@ -457,6 +493,17 @@ function JourneyTimeline() {
                   </motion.div>
                 )}
               </AnimatePresence>
+=======
+            <div className="pb-1.5 flex-1">
+              <div className={`font-bold text-sm transition-colors duration-300 ${current ? "text-primary font-black" : done ? "text-foreground" : "text-muted-foreground group-hover:text-foreground"
+                }`}>{step.label}</div>
+              <div
+                className={`text-xs mt-0.5 leading-relaxed transition-opacity duration-300 ${current || done ? "text-muted-foreground opacity-100" : "text-muted-foreground/60 opacity-75"
+                  }`}
+              >
+                {step.sub}
+              </div>
+>>>>>>> 5bf75f2cfe1bc7695a4830090cdae9a17e32d5ef
             </div>
           </div>
         );
@@ -536,39 +583,39 @@ function GuideSmeSection() {
   ];
 
   return (
-    <div ref={ref} className="space-y-12">
+    <div ref={ref} className="space-y-6">
       <motion.div
         initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
         animate={inView ? { opacity: 1, scale: 1 } : {}}
         transition={{ duration: 0.5 }}
-        className="max-w-3xl mx-auto p-6 sm:p-8 bg-card border border-border rounded-2xl relative"
+        className="max-w-3xl mx-auto p-5 sm:p-6 bg-card border border-border rounded-2xl relative"
       >
-        <div className="text-center mb-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold uppercase tracking-wider mb-2">
+        <div className="text-center mb-4">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold uppercase tracking-wider mb-1.5">
             Relationship Architecture
           </div>
-          <h4 className="text-xl sm:text-2xl font-black">Coordinated Support Centered on You</h4>
+          <h4 className="text-lg sm:text-2xl font-black">Coordinated Support Centered on You</h4>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center text-center">
-          <div className="p-4 rounded-xl border border-primary/30 bg-primary/[0.04]">
-            <div className="w-10 h-10 rounded-full bg-primary/20 text-primary flex items-center justify-center mx-auto mb-2">
-              <Users className="w-5 h-5" />
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 items-center text-center">
+          <div className="p-3.5 sm:p-4 rounded-xl border border-primary/30 bg-primary/[0.04]">
+            <div className="w-9 h-9 rounded-full bg-primary/20 text-primary flex items-center justify-center mx-auto mb-1.5">
+              <Users className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
             <div className="font-bold text-sm">GUIDE</div>
             <div className="text-xs text-muted-foreground mt-0.5">Your ongoing business mentor</div>
           </div>
 
-          <div className="relative py-2">
-            <div className="w-14 h-14 rounded-full bg-gradient-to-r from-primary to-secondary text-white font-black text-sm flex items-center justify-center mx-auto shadow-lg shadow-primary/20 ring-4 ring-primary/15">
+          <div className="relative py-1">
+            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-r from-primary to-secondary text-white font-black text-sm flex items-center justify-center mx-auto shadow-lg shadow-primary/20 ring-4 ring-primary/15">
               YOU
             </div>
-            <div className="text-xs font-bold mt-2">The Entrepreneur</div>
+            <div className="text-xs font-bold mt-1.5">The Entrepreneur</div>
           </div>
 
-          <div className="p-4 rounded-xl border border-secondary/30 bg-secondary/[0.04]">
-            <div className="w-10 h-10 rounded-full bg-secondary/20 text-secondary flex items-center justify-center mx-auto mb-2">
-              <BookOpen className="w-5 h-5" />
+          <div className="p-3.5 sm:p-4 rounded-xl border border-secondary/30 bg-secondary/[0.04]">
+            <div className="w-9 h-9 rounded-full bg-secondary/20 text-secondary flex items-center justify-center mx-auto mb-1.5">
+              <BookOpen className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
             <div className="font-bold text-sm">SME</div>
             <div className="text-xs text-muted-foreground mt-0.5">Specialist domain expertise</div>
@@ -576,30 +623,30 @@ function GuideSmeSection() {
         </div>
       </motion.div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
         <motion.div
           initial={prefersReduced ? { opacity: 0 } : { opacity: 0, x: -24 }}
           animate={inView ? { opacity: 1, x: 0 } : {}}
           transition={{ duration: 0.5 }}
         >
-          <TiltCard className="relative bg-card border border-border rounded-2xl p-6 sm:p-8 h-full">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-white">
-                <Users className="w-6 h-6" />
+          <TiltCard className="relative bg-card border border-border rounded-2xl p-5 sm:p-6 h-full">
+            <div className="flex items-center gap-3 mb-3">
+              <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-white">
+                <Users className="w-5 h-5" />
               </div>
               <div>
-                <h4 className="font-black text-xl">Guide</h4>
+                <h4 className="font-black text-lg sm:text-xl">Guide</h4>
                 <p className="text-xs text-primary font-semibold">Your ongoing business mentor.</p>
               </div>
             </div>
-            <p className="text-sm text-muted-foreground mb-6 leading-relaxed">
+            <p className="text-xs sm:text-sm text-muted-foreground mb-4 leading-relaxed">
               Provides sustained guidance through each stage, helps shape milestones, and assists with scheme application decisions.
             </p>
-            <div className="space-y-3 mb-6">
+            <div className="space-y-2.5 mb-4">
               {guideCapabilities.map(cap => (
-                <div key={cap} className="flex items-center gap-3">
+                <div key={cap} className="flex items-center gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-primary flex-shrink-0" />
-                  <span className="text-sm">{cap}</span>
+                  <span className="text-xs sm:text-sm">{cap}</span>
                 </div>
               ))}
             </div>
@@ -614,23 +661,23 @@ function GuideSmeSection() {
           animate={inView ? { opacity: 1, x: 0 } : {}}
           transition={{ duration: 0.5, delay: 0.1 }}
         >
-          <TiltCard className="relative bg-card border border-border rounded-2xl p-6 sm:p-8 h-full">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-secondary to-accent flex items-center justify-center text-white">
-                <BookOpen className="w-6 h-6" />
+          <TiltCard className="relative bg-card border border-border rounded-2xl p-5 sm:p-6 h-full">
+            <div className="flex items-center gap-3 mb-3">
+              <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-secondary to-accent flex items-center justify-center text-white">
+                <BookOpen className="w-5 h-5" />
               </div>
               <div>
-                <h4 className="font-black text-xl">SME</h4>
+                <h4 className="font-black text-lg sm:text-xl">SME</h4>
                 <p className="text-xs text-secondary font-semibold">Specialist expertise when you need it.</p>
               </div>
             </div>
-            <p className="text-sm text-muted-foreground mb-6 leading-relaxed">
+            <p className="text-xs sm:text-sm text-muted-foreground mb-4 leading-relaxed">
               Subject Matter Experts provide targeted domain inputs in critical areas where technical or legal nuance matters most.
             </p>
-            <div className="grid grid-cols-2 gap-3 mb-6">
+            <div className="grid grid-cols-2 gap-2.5 mb-4">
               {smeCapabilities.map(cap => (
-                <div key={cap.label} className="bg-background/60 border border-border/60 rounded-xl p-3 text-center">
-                  <cap.icon className="w-4 h-4 text-secondary mx-auto mb-1.5" />
+                <div key={cap.label} className="bg-background/60 border border-border/60 rounded-xl p-2.5 text-center">
+                  <cap.icon className="w-4 h-4 text-secondary mx-auto mb-1" />
                   <span className="text-xs font-semibold">{cap.label}</span>
                 </div>
               ))}
@@ -665,15 +712,15 @@ function SchemeMatchingEngineAnimation() {
       setActiveFactorIndex(i => (i + 1) % (PROFILE_FACTORS.length + 2));
     }, 1800);
     return () => clearInterval(id);
-  }, []);
+  }, [activeFactorIndex]);
 
   const isEvaluating = activeFactorIndex === PROFILE_FACTORS.length;
   const isCompleted = activeFactorIndex > PROFILE_FACTORS.length;
 
   return (
-    <div ref={ref} className="bg-card border border-border rounded-2xl p-6 sm:p-8 space-y-6">
+    <div ref={ref} className="bg-card border border-border rounded-2xl p-5 sm:p-6 space-y-4">
       <div>
-        <div className="text-xs font-bold text-primary uppercase tracking-widest mb-3 flex items-center justify-between">
+        <div className="text-xs font-bold text-primary uppercase tracking-widest mb-2.5 flex items-center justify-between">
           <span>1. Profile Factors Considered</span>
           <span className="text-[10px] text-muted-foreground font-normal">Active Input</span>
         </div>
@@ -681,15 +728,21 @@ function SchemeMatchingEngineAnimation() {
           {PROFILE_FACTORS.map((f, i) => {
             const isHighlighted = i <= activeFactorIndex;
             return (
-              <div
+              <button
+                type="button"
                 key={f.label}
+<<<<<<< HEAD
                 className={`p-2.5 rounded-xl border text-center transition-all duration-300 ${isHighlighted ? "border-primary/50 bg-primary/5 shadow-xs" : "border-border/60 bg-background/50"
+=======
+                onClick={() => setActiveFactorIndex(i)}
+                className={`p-2.5 rounded-xl border text-center transition-all duration-300 cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${isHighlighted ? "border-primary/50 bg-primary/5 shadow-xs" : "border-border/60 bg-background/50 hover:border-primary/30"
+>>>>>>> 5bf75f2cfe1bc7695a4830090cdae9a17e32d5ef
                   }`}
               >
                 <f.icon className={`w-4 h-4 mx-auto mb-1 ${isHighlighted ? "text-primary" : "text-muted-foreground"}`} />
                 <div className="text-xs font-bold truncate">{f.label}</div>
                 <div className="text-[10px] text-muted-foreground">{f.type}</div>
-              </div>
+              </button>
             );
           })}
         </div>
@@ -700,8 +753,13 @@ function SchemeMatchingEngineAnimation() {
           animate={{ scale: isEvaluating ? [1, 1.08, 1] : 1 }}
           transition={{ duration: 0.6, repeat: isEvaluating ? Infinity : 0 }}
           className={`px-4 py-1.5 rounded-full text-xs font-semibold border flex items-center gap-2 transition-colors ${isEvaluating || isCompleted
+<<<<<<< HEAD
               ? "bg-primary text-white border-primary shadow-xs shadow-primary/25"
               : "bg-muted/30 border-border text-muted-foreground"
+=======
+            ? "bg-primary text-white border-primary shadow-xs shadow-primary/25"
+            : "bg-muted/30 border-border text-muted-foreground"
+>>>>>>> 5bf75f2cfe1bc7695a4830090cdae9a17e32d5ef
             }`}
         >
           <Compass className={`w-3.5 h-3.5 ${isEvaluating ? "animate-spin" : ""}`} />
@@ -753,14 +811,14 @@ function SchemeSection() {
   const inView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <div ref={ref} className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+    <div ref={ref} className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10 items-center">
       <motion.div initial={{ opacity: 0, x: -24 }} animate={inView ? { opacity: 1, x: 0 } : {}} transition={{ duration: 0.5 }}>
         <SchemeMatchingEngineAnimation />
       </motion.div>
 
-      <motion.div initial={{ opacity: 0, x: 24 }} animate={inView ? { opacity: 1, x: 0 } : {}} transition={{ duration: 0.5, delay: 0.1 }} className="space-y-6">
+      <motion.div initial={{ opacity: 0, x: 24 }} animate={inView ? { opacity: 1, x: 0 } : {}} transition={{ duration: 0.5, delay: 0.1 }} className="space-y-4">
         <div>
-          <h3 className="text-3xl lg:text-4xl font-black mb-3 tracking-tight">
+          <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black mb-2 tracking-tight">
             Relevant schemes,<br />not a random list.
           </h3>
           <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
@@ -768,14 +826,14 @@ function SchemeSection() {
           </p>
         </div>
 
-        <div className="bg-card border border-border rounded-2xl p-6 space-y-4">
+        <div className="bg-card border border-border rounded-2xl p-5 space-y-3">
           <div className="flex items-center gap-2 text-xs font-bold text-primary uppercase tracking-widest">
             <FileCheck className="w-4 h-4" /> Scheme Catalogue
           </div>
-          <div className="text-2xl sm:text-3xl font-black">
+          <div className="text-xl sm:text-2xl font-black">
             A growing scheme catalogue
           </div>
-          <div className="text-sm text-muted-foreground leading-relaxed">
+          <div className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
             Government schemes organised and evaluated against relevant entrepreneur profile factors.
           </div>
           <div className="h-1.5 bg-muted/40 rounded-full overflow-hidden">
@@ -816,18 +874,18 @@ function ConsultationSection() {
   const inView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <div ref={ref} className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+    <div ref={ref} className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10 items-center">
       <motion.div initial={{ opacity: 0, x: -24 }} animate={inView ? { opacity: 1, x: 0 } : {}} transition={{ duration: 0.5 }}>
-        <h3 className="text-3xl lg:text-4xl font-black tracking-tight mb-4">
+        <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight mb-3">
           When you need help,<br />
           <span className="animate-shimmer">ask the right person.</span>
         </h3>
-        <p className="text-muted-foreground text-sm sm:text-base leading-relaxed mb-8">
+        <p className="text-muted-foreground text-sm sm:text-base leading-relaxed mb-5">
           Need guidance on GST, compliance, business planning, or scheme applications? Reach out to your assigned Guide or SME directly through the platform.
         </p>
-        <a href={APP_URL} target="_blank" rel="noopener noreferrer">
-          <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }} className="inline-block">
-            <Button className="font-bold bg-primary hover:bg-primary/90 text-white shadow-lg shadow-primary/20 group">
+        <a href={APP_URL} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto inline-block">
+          <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }} className="w-full sm:w-auto">
+            <Button className="w-full sm:w-auto font-bold bg-primary hover:bg-primary/90 text-white shadow-lg shadow-primary/20 group">
               Get Started
               <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
             </Button>
@@ -836,21 +894,21 @@ function ConsultationSection() {
       </motion.div>
 
       <motion.div initial={{ opacity: 0, x: 24 }} animate={inView ? { opacity: 1, x: 0 } : {}} transition={{ duration: 0.5, delay: 0.1 }}>
-        <div className="bg-card border border-border rounded-2xl p-6 sm:p-8 space-y-4">
-          <div className="text-xs font-bold text-primary uppercase tracking-widest mb-3 flex items-center gap-2">
+        <div className="bg-card border border-border rounded-2xl p-5 sm:p-6 space-y-3">
+          <div className="text-xs font-bold text-primary uppercase tracking-widest mb-2 flex items-center gap-2">
             <HelpCircle className="w-4 h-4" /> Domains of Guidance
           </div>
-          <div className="space-y-2.5">
+          <div className="space-y-2">
             {CONSULT_AREAS.map((area, i) => (
               <motion.div
                 key={area.label}
                 initial={{ opacity: 0, x: 12 }}
                 animate={inView ? { opacity: 1, x: 0 } : {}}
                 transition={{ delay: i * 0.08 + 0.1 }}
-                className="flex items-center gap-3 p-3 rounded-xl border border-border/70 hover:border-primary/30 hover:bg-primary/[0.02] transition-colors"
+                className="flex items-center gap-3 p-2.5 sm:p-3 rounded-xl border border-border/70 hover:border-primary/30 hover:bg-primary/[0.02] transition-colors"
               >
-                <span className="text-lg">{area.icon}</span>
-                <span className="font-semibold text-sm">{area.label}</span>
+                <span className="text-base sm:text-lg">{area.icon}</span>
+                <span className="font-semibold text-xs sm:text-sm">{area.label}</span>
               </motion.div>
             ))}
           </div>
@@ -875,17 +933,17 @@ function InstitutionalMemorySection() {
   const inView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <div ref={ref} className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+    <div ref={ref} className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10 items-center">
       <motion.div initial={{ opacity: 0, x: -24 }} animate={inView ? { opacity: 1, x: 0 } : {}} transition={{ duration: 0.5 }}>
-        <h2 className="text-xs font-bold text-primary uppercase tracking-widest mb-2">Institutional Memory</h2>
-        <h3 className="text-3xl lg:text-4xl font-black tracking-tight mb-5">
+        <h2 className="text-xs font-bold text-primary uppercase tracking-widest mb-1.5">Institutional Memory</h2>
+        <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight mb-3">
           Every journey leaves<br />
           <span className="animate-shimmer">knowledge behind.</span>
         </h3>
-        <p className="text-muted-foreground text-sm sm:text-base leading-relaxed mb-6">
+        <p className="text-muted-foreground text-sm sm:text-base leading-relaxed mb-4">
           {INSTITUTIONAL_MEMORY_DESCRIPTION}
         </p>
-        <div className="p-4 rounded-xl bg-card border border-border/80 text-xs sm:text-sm text-muted-foreground leading-relaxed border-l-4 border-l-primary">
+        <div className="p-3.5 sm:p-4 rounded-xl bg-card border border-border/80 text-xs sm:text-sm text-muted-foreground leading-relaxed border-l-4 border-l-primary">
           By preserving contextual history, entrepreneurs and mentors avoid repeating missteps, streamlining future submissions and reviews.
         </div>
       </motion.div>
@@ -894,23 +952,23 @@ function InstitutionalMemorySection() {
         initial={{ opacity: 0, scale: 0.96 }}
         animate={inView ? { opacity: 1, scale: 1 } : {}}
         transition={{ duration: 0.5, delay: 0.1 }}
-        className="bg-card border border-border rounded-2xl p-6 sm:p-8 space-y-4"
+        className="bg-card border border-border rounded-2xl p-5 sm:p-6 space-y-3"
       >
-        <div className="text-xs font-bold uppercase tracking-widest text-primary mb-2">
+        <div className="text-xs font-bold uppercase tracking-widest text-primary mb-1.5">
           Connected Continuity
         </div>
-        <div className="space-y-3">
+        <div className="space-y-2.5">
           {MEMORY_CONCEPTS.map((c, i) => (
             <motion.div
               key={c.label}
               initial={{ opacity: 0, x: 16 }}
               animate={inView ? { opacity: 1, x: 0 } : {}}
               transition={{ delay: i * 0.1 + 0.15 }}
-              className="flex items-center justify-between p-3 rounded-xl border border-border/70 hover:border-primary/30 transition-colors"
+              className="flex items-center justify-between p-2.5 sm:p-3 rounded-xl border border-border/70 hover:border-primary/30 transition-colors"
             >
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2.5">
                 <span className="w-2 h-2 rounded-full bg-primary" />
-                <span className="font-bold text-sm">{c.label}</span>
+                <span className="font-bold text-xs sm:text-sm">{c.label}</span>
               </div>
               <span className="text-xs text-muted-foreground">{c.desc}</span>
             </motion.div>
@@ -921,7 +979,7 @@ function InstitutionalMemorySection() {
           initial={{ opacity: 0, y: 10 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ delay: 0.6 }}
-          className="pt-3 border-t border-border/70 flex items-center justify-between text-xs font-bold text-primary"
+          className="pt-2.5 border-t border-border/70 flex items-center justify-between text-xs font-bold text-primary"
         >
           <span>Outcome:</span>
           <span className="px-3 py-1 rounded-full bg-primary/10 border border-primary/20">
@@ -944,10 +1002,10 @@ function FaqSection() {
   };
 
   return (
-    <div className="max-w-4xl mx-auto space-y-8">
+    <div className="max-w-4xl mx-auto space-y-5">
       <div className="text-center">
-        <h2 className="text-xs font-bold text-primary uppercase tracking-widest mb-2">Frequently Asked Questions</h2>
-        <h3 className="text-3xl lg:text-4xl font-black tracking-tight mb-3">
+        <h2 className="text-xs font-bold text-primary uppercase tracking-widest mb-1.5">Frequently Asked Questions</h2>
+        <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight mb-2">
           Clear answers about Fulcrum
         </h3>
         <p className="text-muted-foreground text-sm sm:text-base max-w-xl mx-auto">
@@ -955,7 +1013,7 @@ function FaqSection() {
         </p>
       </div>
 
-      <div className="space-y-3">
+      <div className="space-y-2.5">
         {AEO_FAQS.map((faq, i) => {
           const isOpen = openIndex === i;
           return (
@@ -1012,11 +1070,17 @@ const NAV_LINKS = [
 
 function NavigationBar() {
   const { theme, toggleTheme } = useTheme();
-  const [activeSection, setActiveSection] = useState("how-it-works");
+  const [activeSection, setActiveSection] = useState("");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      const scrollPos = window.scrollY + 200;
+      const firstEl = document.getElementById(NAV_LINKS[0].id);
+      if (firstEl && window.scrollY + 160 < firstEl.offsetTop) {
+        setActiveSection("");
+        return;
+      }
+      const scrollPos = window.scrollY + 180;
       for (const item of NAV_LINKS) {
         const el = document.getElementById(item.id);
         if (el) {
@@ -1029,13 +1093,23 @@ function NavigationBar() {
         }
       }
     };
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [mobileMenuOpen]);
+
   return (
     <header>
-      <nav aria-label="Main Navigation" className="fixed top-[3px] left-0 right-0 z-50 bg-background/85 backdrop-blur-xl border-b border-border h-16 flex items-center justify-between px-4 sm:px-6 lg:px-12 gap-2">
+      <nav aria-label="Main Navigation" className="fixed top-[3px] left-0 right-0 z-50 bg-background/90 backdrop-blur-xl border-b border-border h-14 sm:h-16 flex items-center justify-between px-3.5 sm:px-6 lg:px-12 gap-2">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:px-4 focus:py-2 focus:bg-primary focus:text-white focus:rounded-md focus:shadow-lg focus:outline-none"
@@ -1045,9 +1119,10 @@ function NavigationBar() {
 
         <a
           href="#top"
+          onClick={() => setMobileMenuOpen(false)}
           className="flex items-center gap-2 text-base sm:text-xl font-black cursor-pointer select-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none rounded-md"
         >
-          <img src="/favicon.svg" alt="Fulcrum-India Logo" className="w-6 h-6 rounded-md shadow-xs" width="24" height="24" />
+          <img src="/brand-symbol.svg" alt="Fulcrum-India Logo" className="w-6 h-6 rounded-md shadow-xs" width="24" height="24" />
           <span className="whitespace-nowrap">Fulcrum<span className="text-primary">-India</span></span>
         </a>
 
@@ -1075,7 +1150,7 @@ function NavigationBar() {
           })}
         </div>
 
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex items-center gap-1.5 sm:gap-2.5">
           <button
             onClick={toggleTheme}
             className="w-9 h-9 flex items-center justify-center rounded-lg border border-border bg-card hover:bg-primary/10 hover:border-primary/40 transition-colors text-muted-foreground hover:text-primary focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
@@ -1084,18 +1159,86 @@ function NavigationBar() {
             {theme === "dark" ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
           </button>
           <a href={APP_URL} target="_blank" rel="noopener noreferrer">
-            <Button variant="ghost" className="hidden sm:flex font-semibold hover:text-primary hover:bg-primary/5 focus-visible:ring-2 focus-visible:ring-primary">
+            <Button variant="ghost" className="hidden sm:flex font-semibold hover:text-primary hover:bg-primary/5 focus-visible:ring-2 focus-visible:ring-primary h-9 px-3">
               Sign In
             </Button>
           </a>
           <a href={APP_URL} target="_blank" rel="noopener noreferrer">
-            <Button className="font-bold bg-primary hover:bg-primary/90 text-white shadow-lg shadow-primary/20 text-xs sm:text-sm h-9 px-3 sm:h-10 sm:px-4 focus-visible:ring-2 focus-visible:ring-primary">
+            <Button className="font-bold bg-primary hover:bg-primary/90 text-white shadow-md shadow-primary/20 text-xs sm:text-sm h-9 px-3 sm:px-4 focus-visible:ring-2 focus-visible:ring-primary">
               Get Started
-              <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 ml-1.5" />
+              <ArrowRight className="w-3.5 h-3.5 ml-1" />
             </Button>
           </a>
+          <button
+            onClick={() => setMobileMenuOpen(prev => !prev)}
+            className="lg:hidden w-9 h-9 flex items-center justify-center rounded-lg border border-border bg-card hover:bg-primary/10 hover:border-primary/40 transition-colors text-foreground focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+            aria-label="Toggle navigation menu"
+            aria-expanded={mobileMenuOpen}
+          >
+            {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+          </button>
         </div>
       </nav>
+
+      {/* Mobile PWA Navigation Drawer */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.15 }}
+              onClick={() => setMobileMenuOpen(false)}
+              className="lg:hidden fixed inset-0 top-[59px] sm:top-[67px] z-30 bg-background/50 backdrop-blur-[2px]"
+              aria-hidden="true"
+            />
+            <motion.div
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.18 }}
+              className="lg:hidden fixed top-[59px] sm:top-[67px] left-0 right-0 z-40 bg-card/95 backdrop-blur-xl border-b border-border shadow-xl px-4 py-3.5"
+            >
+              <div className="grid grid-cols-2 gap-1.5 mb-3">
+                {NAV_LINKS.map(link => {
+                  const isActive = activeSection === link.id;
+                  return (
+                    <a
+                      key={link.id}
+                      href={`#${link.id}`}
+                      onClick={() => {
+                        setActiveSection(link.id);
+                        setMobileMenuOpen(false);
+                      }}
+                      className={`px-3 py-2.5 rounded-xl text-xs font-semibold transition-colors flex items-center justify-between ${isActive
+                        ? "bg-primary/10 text-primary border border-primary/25"
+                        : "bg-background/60 text-foreground hover:bg-primary/5 border border-border/50"
+                        }`}
+                    >
+                      <span>{link.label}</span>
+                      <ChevronRight className="w-3.5 h-3.5 opacity-60" />
+                    </a>
+                  );
+                })}
+              </div>
+              <div className="flex items-center gap-2 pt-2 border-t border-border/60">
+                <a href={APP_URL} target="_blank" rel="noopener noreferrer" className="flex-1">
+                  <Button variant="outline" size="sm" className="w-full font-semibold text-xs h-9 border-primary/30">
+                    Sign In
+                  </Button>
+                </a>
+                <a href={APP_URL} target="_blank" rel="noopener noreferrer" className="flex-1">
+                  <Button size="sm" className="w-full font-bold bg-primary hover:bg-primary/90 text-white text-xs h-9">
+                    Get Started
+                    <ArrowRight className="w-3.5 h-3.5 ml-1" />
+                  </Button>
+                </a>
+              </div>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
     </header>
   );
 }
@@ -1147,13 +1290,13 @@ export default function LandingPage() {
           ref={heroRef}
           onMouseMove={handleMouse}
           style={{ background: prefersReduced ? undefined : spotlight }}
-          className="relative pt-28 pb-16 sm:pt-36 sm:pb-24 lg:pt-48 lg:pb-32 px-4 sm:px-6 lg:px-12 flex flex-col items-center justify-center text-center min-h-[90vh]"
+          className="relative pt-22 pb-10 sm:pt-28 sm:pb-14 lg:pt-32 lg:pb-16 px-4 sm:px-6 lg:px-12 flex flex-col items-center justify-center text-center"
         >
           <div className="absolute inset-0 bg-gradient-mesh opacity-45 pointer-events-none" />
           <div className="absolute inset-0 bg-grid-overlay opacity-35 pointer-events-none" />
           <div className="pointer-events-none absolute inset-0 overflow-hidden">
-            <motion.div style={{ x: o1x, y: o1y }} className="animate-orb-1 absolute top-[15%] left-[8%] w-80 h-80 rounded-full bg-primary/15 blur-3xl" />
-            <motion.div style={{ x: o2x, y: o2y }} className="animate-orb-2 absolute top-[35%] right-[6%] w-[26rem] h-[26rem] rounded-full bg-secondary/12 blur-3xl" />
+            <motion.div style={{ x: o1x, y: o1y }} className="animate-orb-1 absolute top-[15%] left-[8%] w-72 h-72 rounded-full bg-primary/15 blur-3xl" />
+            <motion.div style={{ x: o2x, y: o2y }} className="animate-orb-2 absolute top-[35%] right-[6%] w-80 h-80 rounded-full bg-secondary/12 blur-3xl" />
           </div>
 
           <div className="relative z-10 max-w-4xl mx-auto">
@@ -1161,7 +1304,7 @@ export default function LandingPage() {
               initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.05 }}
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold uppercase tracking-wider mb-6"
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold uppercase tracking-wider mb-4"
             >
               <Shield className="w-3.5 h-3.5" /> Operating System for Indian MSMEs
             </motion.div>
@@ -1170,7 +1313,7 @@ export default function LandingPage() {
               initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 22 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.12, duration: 0.5 }}
-              className="text-4xl sm:text-5xl lg:text-7xl font-black tracking-tight leading-[1.1] mb-6"
+              className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.1] mb-4"
             >
               Every Entrepreneur <br />
               <span className="animate-shimmer">Deserves Guidance</span>
@@ -1180,7 +1323,7 @@ export default function LandingPage() {
               initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2, duration: 0.4 }}
-              className="text-base sm:text-lg lg:text-xl text-muted-foreground mb-3 max-w-2xl mx-auto leading-relaxed"
+              className="text-sm sm:text-lg lg:text-xl text-muted-foreground mb-2 max-w-2xl mx-auto leading-relaxed"
             >
               {SUPPORTING_MESSAGE}
             </motion.p>
@@ -1189,7 +1332,7 @@ export default function LandingPage() {
               initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.26, duration: 0.4 }}
-              className="text-sm text-muted-foreground mb-10"
+              className="text-xs sm:text-sm text-muted-foreground mb-6 sm:mb-7"
             >
               {PHILOSOPHY_NOTE}
             </motion.p>
@@ -1198,16 +1341,16 @@ export default function LandingPage() {
               initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.32, duration: 0.4 }}
-              className="flex flex-col sm:flex-row gap-4 justify-center items-center"
+              className="flex flex-col sm:flex-row gap-3 justify-center items-center max-w-sm sm:max-w-none mx-auto"
             >
-              <a href={APP_URL} target="_blank" rel="noopener noreferrer">
-                <Button size="lg" className="relative text-sm sm:text-base font-bold h-12 sm:h-14 px-7 sm:px-9 bg-primary hover:bg-primary/95 text-white shadow-xl shadow-primary/25 focus-visible:ring-2 focus-visible:ring-primary">
+              <a href={APP_URL} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
+                <Button size="lg" className="w-full sm:w-auto relative text-sm sm:text-base font-bold h-11 sm:h-12 px-7 sm:px-8 bg-primary hover:bg-primary/95 text-white shadow-xl shadow-primary/25 focus-visible:ring-2 focus-visible:ring-primary">
                   Get Started
                   <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 ml-2" />
                 </Button>
               </a>
-              <a href={APP_URL} target="_blank" rel="noopener noreferrer">
-                <Button variant="outline" size="lg" className="text-sm sm:text-base font-bold h-12 sm:h-14 px-7 sm:px-9 border-primary/30 hover:bg-primary/5 hover:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+              <a href={APP_URL} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
+                <Button variant="outline" size="lg" className="w-full sm:w-auto text-sm sm:text-base font-bold h-11 sm:h-12 px-7 sm:px-8 border-primary/30 hover:bg-primary/5 hover:border-primary focus-visible:ring-2 focus-visible:ring-primary">
                   Sign In
                 </Button>
               </a>
@@ -1216,16 +1359,16 @@ export default function LandingPage() {
         </motion.section>
 
         {/* ══ SECTION: 30-SECOND ORIENTATION ══ */}
-        <section id="orientation" className="py-16 sm:py-24 px-4 sm:px-6 lg:px-12 bg-card/20 border-b border-border">
+        <section id="orientation" className="scroll-mt-16 py-10 sm:py-12 lg:py-14 px-4 sm:px-6 lg:px-12 bg-card/20 border-t border-b border-border">
           <FulcrumOrientationSection />
         </section>
 
         {/* ══ SECTION: HOW IT WORKS ══ */}
-        <section id="how-it-works" className="py-16 sm:py-24 lg:py-32 px-4 sm:px-6 lg:px-12 bg-card/30 border-b border-border">
+        <section id="how-it-works" className="scroll-mt-16 py-10 sm:py-12 lg:py-16 px-4 sm:px-6 lg:px-12 bg-card/30 border-b border-border">
           <div className="max-w-6xl mx-auto">
-            <div className="text-center mb-12 sm:mb-16">
-              <h2 className="text-xs font-bold text-primary uppercase tracking-widest mb-2">How It Works</h2>
-              <h3 className="text-3xl lg:text-4xl font-black tracking-tight mb-3">Four steps to your journey</h3>
+            <div className="text-center mb-7 sm:mb-9">
+              <h2 className="text-xs font-bold text-primary uppercase tracking-widest mb-1.5">How It Works</h2>
+              <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight mb-2">Four steps to your journey</h3>
               <p className="text-muted-foreground max-w-xl mx-auto text-sm sm:text-base">
                 Fulcrum helps you build your entrepreneurial profile, connect with the right guidance, discover relevant schemes, and track everything in one place.
               </p>
@@ -1235,11 +1378,11 @@ export default function LandingPage() {
         </section>
 
         {/* ══ SECTION: WHAT FULCRUM BRINGS TOGETHER ══ */}
-        <section id="brings-together" className="py-16 sm:py-24 lg:py-32 px-4 sm:px-6 lg:px-12 border-b border-border">
+        <section id="brings-together" className="scroll-mt-16 py-10 sm:py-12 lg:py-16 px-4 sm:px-6 lg:px-12 border-b border-border">
           <div className="max-w-6xl mx-auto">
-            <div className="text-center mb-12 sm:mb-16">
-              <h2 className="text-xs font-bold text-primary uppercase tracking-widest mb-2">Connected Architecture</h2>
-              <h3 className="text-3xl lg:text-4xl font-black tracking-tight mb-3">
+            <div className="text-center mb-7 sm:mb-9">
+              <h2 className="text-xs font-bold text-primary uppercase tracking-widest mb-1.5">Connected Architecture</h2>
+              <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight mb-2">
                 Everything your journey needs, connected.
               </h3>
               <p className="text-muted-foreground max-w-xl mx-auto text-sm sm:text-base">
@@ -1251,38 +1394,38 @@ export default function LandingPage() {
         </section>
 
         {/* ══ SECTION: BUILT AROUND THE ENTREPRENEUR ══ */}
-        <section className="py-16 sm:py-24 lg:py-32 px-4 sm:px-6 lg:px-12 bg-card/25 border-b border-border">
+        <section className="py-10 sm:py-12 lg:py-16 px-4 sm:px-6 lg:px-12 bg-card/25 border-b border-border">
           <div className="max-w-6xl mx-auto">
             <BuiltAroundEntrepreneurSection />
           </div>
         </section>
 
         {/* ══ SECTION: YOUR JOURNEY & WHY FULCRUM ══ */}
-        <section id="journey" className="py-16 sm:py-24 lg:py-32 px-4 sm:px-6 lg:px-12 border-b border-border">
-          <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+        <section id="journey" className="scroll-mt-16 py-10 sm:py-12 lg:py-16 px-4 sm:px-6 lg:px-12 border-b border-border">
+          <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
             <div>
-              <h2 className="text-xs font-bold text-primary uppercase tracking-widest mb-2">Your Journey</h2>
-              <h3 className="text-3xl lg:text-4xl font-black mb-3 tracking-tight">Watch a journey unfold</h3>
-              <p className="text-muted-foreground mb-8 text-sm sm:text-base leading-relaxed">
+              <h2 className="text-xs font-bold text-primary uppercase tracking-widest mb-1.5">Your Journey</h2>
+              <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black mb-2 tracking-tight">Watch a journey unfold</h3>
+              <p className="text-muted-foreground mb-5 text-sm sm:text-base leading-relaxed">
                 {JOURNEY_DESCRIPTION}
               </p>
               <JourneyTimeline />
             </div>
 
             <div>
-              <h2 className="text-xs font-bold text-primary uppercase tracking-widest mb-2">Why Fulcrum</h2>
-              <h3 className="text-3xl lg:text-4xl font-black mb-6 tracking-tight">Everything in one place</h3>
+              <h2 className="text-xs font-bold text-primary uppercase tracking-widest mb-1.5">Why Fulcrum</h2>
+              <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black mb-4 tracking-tight">Everything in one place</h3>
               <WhyFulcrumComparison />
             </div>
           </div>
         </section>
 
         {/* ══ SECTION: GUIDANCE ══ */}
-        <section id="guidance" className="py-16 sm:py-24 lg:py-32 px-4 sm:px-6 lg:px-12 bg-card/30 border-b border-border">
+        <section id="guidance" className="scroll-mt-16 py-10 sm:py-12 lg:py-16 px-4 sm:px-6 lg:px-12 bg-card/30 border-b border-border">
           <div className="max-w-6xl mx-auto">
-            <div className="text-center mb-12 sm:mb-16">
-              <h2 className="text-xs font-bold text-primary uppercase tracking-widest mb-2">Guidance When It Matters</h2>
-              <h3 className="text-3xl lg:text-4xl font-black tracking-tight mb-3">The right support, at the right time</h3>
+            <div className="text-center mb-7 sm:mb-9">
+              <h2 className="text-xs font-bold text-primary uppercase tracking-widest mb-1.5">Guidance When It Matters</h2>
+              <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight mb-2">The right support, at the right time</h3>
               <p className="text-muted-foreground max-w-xl mx-auto text-sm sm:text-base">
                 Entrepreneurs can be connected with an assigned Guide for ongoing business mentorship and SMEs for specialist domain support.
               </p>
@@ -1292,49 +1435,49 @@ export default function LandingPage() {
         </section>
 
         {/* ══ SECTION: SCHEMES ══ */}
-        <section id="schemes" className="py-16 sm:py-24 lg:py-32 px-4 sm:px-6 lg:px-12 border-b border-border">
+        <section id="schemes" className="scroll-mt-16 py-10 sm:py-12 lg:py-16 px-4 sm:px-6 lg:px-12 border-b border-border">
           <div className="max-w-6xl mx-auto">
-            <div className="text-center mb-12 sm:mb-16">
-              <h2 className="text-xs font-bold text-primary uppercase tracking-widest mb-2">Scheme Intelligence</h2>
-              <h3 className="text-3xl lg:text-4xl font-black tracking-tight">Discover what's relevant to you</h3>
+            <div className="text-center mb-7 sm:mb-9">
+              <h2 className="text-xs font-bold text-primary uppercase tracking-widest mb-1.5">Scheme Intelligence</h2>
+              <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight">Discover what's relevant to you</h3>
             </div>
             <SchemeSection />
           </div>
         </section>
 
         {/* ══ SECTION: CONSULTATION DOMAINS ══ */}
-        <section className="py-16 sm:py-24 lg:py-32 px-4 sm:px-6 lg:px-12 bg-card/30 border-b border-border">
+        <section className="py-10 sm:py-12 lg:py-16 px-4 sm:px-6 lg:px-12 bg-card/30 border-b border-border">
           <div className="max-w-6xl mx-auto">
             <ConsultationSection />
           </div>
         </section>
 
         {/* ══ SECTION: INSTITUTIONAL MEMORY ══ */}
-        <section className="py-16 sm:py-24 lg:py-32 px-4 sm:px-6 lg:px-12 border-b border-border">
+        <section className="py-10 sm:py-12 lg:py-16 px-4 sm:px-6 lg:px-12 border-b border-border">
           <div className="max-w-6xl mx-auto">
             <InstitutionalMemorySection />
           </div>
         </section>
 
         {/* ══ SECTION: AEO FAQ ══ */}
-        <section id="faq" className="py-16 sm:py-24 lg:py-32 px-4 sm:px-6 lg:px-12 bg-card/20 border-b border-border">
+        <section id="faq" className="scroll-mt-16 py-10 sm:py-12 lg:py-16 px-4 sm:px-6 lg:px-12 bg-card/20 border-b border-border">
           <FaqSection />
         </section>
 
         {/* ══ FINAL CTA ══ */}
-        <section className="py-20 sm:py-32 px-4 sm:px-6 relative overflow-hidden flex justify-center">
+        <section className="py-10 sm:py-14 lg:py-16 px-4 sm:px-6 relative overflow-hidden flex justify-center">
           <div className="absolute inset-0 bg-gradient-mesh opacity-35 pointer-events-none" />
-          <div className="relative z-10 bg-card border border-border max-w-5xl w-full rounded-3xl p-6 sm:p-12 lg:p-20 text-center shadow-2xl group overflow-hidden">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-4 sm:mb-6 relative z-10">
+          <div className="relative z-10 bg-card border border-border max-w-5xl w-full rounded-3xl p-6 sm:p-10 lg:p-12 text-center shadow-xl group overflow-hidden">
+            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-3 sm:mb-4 relative z-10">
               Ready to begin <span className="animate-shimmer">your journey?</span>
             </h2>
-            <p className="text-base sm:text-xl text-muted-foreground mb-10 max-w-2xl mx-auto relative z-10">
+            <p className="text-sm sm:text-lg text-muted-foreground mb-6 sm:mb-7 max-w-2xl mx-auto relative z-10">
               {SUPPORTING_MESSAGE}
             </p>
-            <a href={APP_URL} target="_blank" rel="noopener noreferrer" className="relative z-10 inline-block">
-              <Button size="lg" className="relative text-base sm:text-lg font-bold h-12 sm:h-14 px-8 sm:px-10 bg-primary hover:bg-primary/95 text-white shadow-xl shadow-primary/25 focus-visible:ring-2 focus-visible:ring-primary">
+            <a href={APP_URL} target="_blank" rel="noopener noreferrer" className="relative z-10 inline-block w-full sm:w-auto max-w-xs sm:max-w-none">
+              <Button size="lg" className="w-full sm:w-auto relative text-sm sm:text-base font-bold h-11 sm:h-12 px-8 sm:px-10 bg-primary hover:bg-primary/95 text-white shadow-xl shadow-primary/25 focus-visible:ring-2 focus-visible:ring-primary">
                 Get Started
-                <ArrowRight className="w-5 h-5 ml-2" />
+                <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 ml-2" />
               </Button>
             </a>
           </div>
@@ -1342,17 +1485,17 @@ export default function LandingPage() {
       </main>
 
       {/* ══ FOOTER ══ */}
-      <footer className="border-t border-border bg-card py-12 px-6 lg:px-12">
-        <div className="max-w-6xl mx-auto grid md:grid-cols-4 gap-8 lg:gap-12">
-          <div className="md:col-span-2">
+      <footer className="border-t border-border bg-card py-8 sm:py-10 px-4 sm:px-6 lg:px-12">
+        <div className="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 lg:gap-10">
+          <div className="col-span-2">
             <a href="#top" className="flex items-center gap-2 text-xl font-black mb-2 whitespace-nowrap focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
-              <img src="/favicon.svg" alt="Fulcrum-India Logo" className="w-7 h-7 rounded-md shadow-xs" width="28" height="28" />
+              <img src="/brand-symbol.svg" alt="Fulcrum-India Logo" className="w-7 h-7 rounded-md shadow-xs" width="28" height="28" />
               <span>Fulcrum<span className="text-primary">-India</span></span>
             </a>
-            <p className="text-muted-foreground text-sm max-w-sm mt-2 leading-relaxed">
+            <p className="text-muted-foreground text-xs sm:text-sm max-w-sm mt-1.5 leading-relaxed">
               Helping entrepreneurs build their profile, connect with guidance, discover relevant government schemes, and track their entrepreneurial journey.
             </p>
-            <div className="mt-4 text-xs text-muted-foreground">
+            <div className="mt-3 text-xs text-muted-foreground">
               Contact:{" "}
               <a href={`mailto:${CONTACT_EMAIL}`} className="text-primary hover:underline font-medium">
                 {CONTACT_EMAIL}
@@ -1360,32 +1503,40 @@ export default function LandingPage() {
             </div>
           </div>
           <div>
-            <h4 className="font-bold text-sm uppercase tracking-wider text-muted-foreground mb-4">Platform</h4>
-            <div className="space-y-3 flex flex-col text-sm">
+            <h4 className="font-bold text-xs sm:text-sm uppercase tracking-wider text-muted-foreground mb-3">Platform</h4>
+            <div className="space-y-2 flex flex-col text-xs sm:text-sm">
               {NAV_LINKS.map(link => (
-                <a key={link.id} href={`#${link.id}`} className="hover:text-primary hover:translate-x-1 transition-all inline-block focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+                <a key={link.id} href={`#${link.id}`} className="hover:text-primary hover:translate-x-1 transition-all inline-block py-0.5 focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
                   {link.label}
                 </a>
               ))}
             </div>
           </div>
           <div>
-            <h4 className="font-bold text-sm uppercase tracking-wider text-muted-foreground mb-4">Legal</h4>
-            <div className="space-y-3 flex flex-col text-sm">
-              <a href="/privacy" className="hover:text-primary hover:translate-x-1 transition-all inline-block cursor-pointer focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+            <h4 className="font-bold text-xs sm:text-sm uppercase tracking-wider text-muted-foreground mb-3">Legal</h4>
+            <div className="space-y-2 flex flex-col text-xs sm:text-sm">
+              <Link href="/privacy" className="hover:text-primary hover:translate-x-1 transition-all inline-block py-0.5 cursor-pointer focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
                 Privacy Policy
-              </a>
-              <a href="/terms" className="hover:text-primary hover:translate-x-1 transition-all inline-block cursor-pointer focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+              </Link>
+              <Link href="/terms" className="hover:text-primary hover:translate-x-1 transition-all inline-block py-0.5 cursor-pointer focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
                 Terms of Service
-              </a>
+              </Link>
             </div>
           </div>
         </div>
-        <div className="max-w-6xl mx-auto mt-8 pt-6 border-t border-border flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-muted-foreground">
+        <div className="max-w-6xl mx-auto mt-6 pt-5 border-t border-border flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-muted-foreground">
           <span>© {new Date().getFullYear()} {PRODUCT_NAME}. All rights reserved.</span>
+<<<<<<< HEAD
           <a href={APP_URL} target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors font-medium flex items-center gap-1 focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
             <span>fulcrum-beta.streamlit.app</span>
             <ExternalLink className="w-3 h-3" />
+=======
+          <a href={APP_URL} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
+            <Button size="sm" className="w-full sm:w-auto font-bold bg-primary hover:bg-primary/90 text-white shadow-md shadow-primary/20 text-xs h-9 px-4 focus-visible:ring-2 focus-visible:ring-primary">
+              Get Started
+              <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
+            </Button>
+>>>>>>> 5bf75f2cfe1bc7695a4830090cdae9a17e32d5ef
           </a>
         </div>
       </footer>
