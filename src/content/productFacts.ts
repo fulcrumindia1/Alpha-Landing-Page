@@ -9,7 +9,7 @@
 
 export const PRODUCT_NAME = "Fulcrum-India";
 export const PUBLIC_SITE_URL = "https://fulcrumindia.online";
-export const APP_URL = "https://app.fulcrumindia.online/";
+export const APP_URL = "https://fulcrum-beta.streamlit.app/";
 export const CONTACT_EMAIL = "contact@fulcrumindia.online";
 export const PRIVACY_EMAIL = "privacy@fulcrumindia.online";
 export const LEGAL_EMAIL = "legal@fulcrumindia.online";
@@ -147,6 +147,6 @@ export const AEO_FAQS = [
   {
     question: "How does an entrepreneur get started?",
     answer:
-      "Entrepreneurs can get started by accessing the production platform at app.fulcrumindia.online to create their profile and begin their journey.",
+      "Entrepreneurs can get started by accessing the production platform at fulcrum-beta.streamlit.app to create their profile and begin their journey.",
   },
 ];
