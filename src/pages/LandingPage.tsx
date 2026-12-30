@@ -98,15 +98,9 @@ function FulcrumOrientationSection() {
             <button
               key={opt.id}
               onClick={() => setSelectedId(opt.id)}
-<<<<<<< HEAD
-              className={`p-3 sm:p-4 rounded-xl border text-left transition-all duration-200 cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${isSelected
-                  ? "bg-primary/10 border-primary text-foreground shadow-sm shadow-primary/10"
-                  : "bg-card border-border/70 text-muted-foreground hover:border-primary/40 hover:text-foreground"
-=======
               className={`min-h-[3.25rem] flex items-center p-3 sm:px-4 sm:py-3 rounded-xl border text-left transition-all duration-200 cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${isSelected
                 ? "bg-primary/10 border-primary text-foreground shadow-sm shadow-primary/10"
                 : "bg-card border-border/70 text-muted-foreground hover:border-primary/40 hover:text-foreground"
->>>>>>> 5bf75f2cfe1bc7695a4830090cdae9a17e32d5ef
                 }`}
               aria-pressed={isSelected}
             >
@@ -289,15 +283,10 @@ function WhatBringsTogetherSection() {
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: prefersReduced ? 0 : i * 0.1, duration: 0.4 }}
               onMouseEnter={() => setActiveItem(i)}
-<<<<<<< HEAD
-              className={`relative bg-card border rounded-2xl p-5 cursor-pointer transition-all duration-300 ${isActive
-                  ? "border-primary shadow-lg shadow-primary/10 -translate-y-1"
-=======
               onClick={() => setActiveItem(i)}
               className={`relative bg-card border rounded-2xl p-4 sm:p-5 cursor-pointer transition-all duration-300 ${isLastOdd ? "col-span-2 md:col-span-1" : ""
                 } ${isActive
                   ? "border-primary shadow-lg shadow-primary/10 -translate-y-0.5"
->>>>>>> 5bf75f2cfe1bc7695a4830090cdae9a17e32d5ef
                   : "border-border hover:border-border/80"
                 }`}
             >
@@ -328,23 +317,6 @@ function WhatBringsTogetherSection() {
         <p className="text-xs sm:text-sm text-muted-foreground max-w-3xl leading-relaxed">
           Instead of keeping notes in separate files, schemes in bookmarks, and mentorship conversations across scattered chats, Fulcrum weaves your <strong className="text-foreground">Profile</strong>, <strong className="text-foreground">Guide</strong>, <strong className="text-foreground">SME</strong>, <strong className="text-foreground">Schemes</strong>, and <strong className="text-foreground">Journey</strong> into a single workspace.
         </p>
-<<<<<<< HEAD
-
-        <div className="hidden md:flex items-center justify-between relative pt-2">
-          <div className="absolute top-1/2 left-6 right-6 h-0.5 bg-border -translate-y-1/2 z-0" />
-          {ARCH_ITEMS.map((item, i) => (
-            <div key={item.title} className="relative z-10 flex flex-col items-center">
-              <div className={`w-8 h-8 rounded-full border-2 flex items-center justify-center bg-card transition-colors ${i === activeItem ? "border-primary text-primary shadow-xs shadow-primary/30" : "border-border text-muted-foreground"
-                }`}>
-                <item.icon className="w-3.5 h-3.5" />
-              </div>
-              <span className={`text-[11px] font-semibold mt-2 transition-colors ${i === activeItem ? "text-primary" : "text-muted-foreground"
-                }`}>{item.title}</span>
-            </div>
-          ))}
-        </div>
-=======
->>>>>>> 5bf75f2cfe1bc7695a4830090cdae9a17e32d5ef
       </div>
     </div>
   );
@@ -454,15 +426,9 @@ function JourneyTimeline() {
                   boxShadow: current ? "0 0 0 5px rgba(99,102,241,0.18)" : "none",
                 }}
                 transition={{ duration: 0.6, repeat: current ? Infinity : 0 }}
-<<<<<<< HEAD
-                className={`w-10 h-10 rounded-full flex items-center justify-center text-sm border-2 transition-all duration-300 ${done ? "bg-primary border-primary text-white" :
-                    current ? "bg-primary/10 border-primary text-primary" :
-                      "bg-muted/30 border-border text-muted-foreground"
-=======
                 className={`w-9 h-9 rounded-full flex items-center justify-center text-sm border-2 transition-all duration-300 ${done ? "bg-primary border-primary text-white" :
                   current ? "bg-primary/10 border-primary text-primary" :
                     "bg-muted/30 border-border text-muted-foreground group-hover:border-primary/40"
->>>>>>> 5bf75f2cfe1bc7695a4830090cdae9a17e32d5ef
                   }`}
               >
                 {done ? <CheckCircle2 className="w-4 h-4 text-white" /> : <Icon className="w-4 h-4" />}
@@ -477,23 +443,6 @@ function JourneyTimeline() {
                 </div>
               )}
             </div>
-<<<<<<< HEAD
-            <div className="pb-3 flex-1">
-              <div className={`font-bold text-sm transition-colors duration-300 ${current ? "text-primary font-black" : done ? "text-foreground" : "text-muted-foreground"
-                }`}>{step.label}</div>
-              <AnimatePresence>
-                {(current || done) && (
-                  <motion.div
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: "auto" }}
-                    exit={{ opacity: 0, height: 0 }}
-                    className="text-xs text-muted-foreground mt-0.5 leading-relaxed"
-                  >
-                    {step.sub}
-                  </motion.div>
-                )}
-              </AnimatePresence>
-=======
             <div className="pb-1.5 flex-1">
               <div className={`font-bold text-sm transition-colors duration-300 ${current ? "text-primary font-black" : done ? "text-foreground" : "text-muted-foreground group-hover:text-foreground"
                 }`}>{step.label}</div>
@@ -503,7 +452,6 @@ function JourneyTimeline() {
               >
                 {step.sub}
               </div>
->>>>>>> 5bf75f2cfe1bc7695a4830090cdae9a17e32d5ef
             </div>
           </div>
         );
@@ -731,12 +679,8 @@ function SchemeMatchingEngineAnimation() {
               <button
                 type="button"
                 key={f.label}
-<<<<<<< HEAD
-                className={`p-2.5 rounded-xl border text-center transition-all duration-300 ${isHighlighted ? "border-primary/50 bg-primary/5 shadow-xs" : "border-border/60 bg-background/50"
-=======
                 onClick={() => setActiveFactorIndex(i)}
                 className={`p-2.5 rounded-xl border text-center transition-all duration-300 cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${isHighlighted ? "border-primary/50 bg-primary/5 shadow-xs" : "border-border/60 bg-background/50 hover:border-primary/30"
->>>>>>> 5bf75f2cfe1bc7695a4830090cdae9a17e32d5ef
                   }`}
               >
                 <f.icon className={`w-4 h-4 mx-auto mb-1 ${isHighlighted ? "text-primary" : "text-muted-foreground"}`} />
@@ -753,13 +697,8 @@ function SchemeMatchingEngineAnimation() {
           animate={{ scale: isEvaluating ? [1, 1.08, 1] : 1 }}
           transition={{ duration: 0.6, repeat: isEvaluating ? Infinity : 0 }}
           className={`px-4 py-1.5 rounded-full text-xs font-semibold border flex items-center gap-2 transition-colors ${isEvaluating || isCompleted
-<<<<<<< HEAD
-              ? "bg-primary text-white border-primary shadow-xs shadow-primary/25"
-              : "bg-muted/30 border-border text-muted-foreground"
-=======
             ? "bg-primary text-white border-primary shadow-xs shadow-primary/25"
             : "bg-muted/30 border-border text-muted-foreground"
->>>>>>> 5bf75f2cfe1bc7695a4830090cdae9a17e32d5ef
             }`}
         >
           <Compass className={`w-3.5 h-3.5 ${isEvaluating ? "animate-spin" : ""}`} />
@@ -1526,17 +1465,11 @@ export default function LandingPage() {
         </div>
         <div className="max-w-6xl mx-auto mt-6 pt-5 border-t border-border flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-muted-foreground">
           <span>© {new Date().getFullYear()} {PRODUCT_NAME}. All rights reserved.</span>
-<<<<<<< HEAD
-          <a href={APP_URL} target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors font-medium flex items-center gap-1 focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
-            <span>fulcrum-beta.streamlit.app</span>
-            <ExternalLink className="w-3 h-3" />
-=======
           <a href={APP_URL} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
             <Button size="sm" className="w-full sm:w-auto font-bold bg-primary hover:bg-primary/90 text-white shadow-md shadow-primary/20 text-xs h-9 px-4 focus-visible:ring-2 focus-visible:ring-primary">
               Get Started
               <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
             </Button>
->>>>>>> 5bf75f2cfe1bc7695a4830090cdae9a17e32d5ef
           </a>
         </div>
       </footer>
